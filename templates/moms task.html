@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Flask Site</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css1.css') }}">
+</head>
+<body>
+    <h1>Hello, Flask!</h1>
+    <div class="box"></div>
+    <div class="box {% if song_playing %}green{% else %}red{% endif %}"></div>
+    <form method="POST" action="/set_time">
+        <label for="alarm-time">Choose time:</label>
+        <input type="time" id="alarm-time" name="alarm_time" required>
+        <label for="file_path">File Path:</label><br>
+        <input type="text" id="file_path" name="file_path" placeholder="C:\\Users\\Name\\Music\\song.mp3" required><br><br>
+        <button type="submit">Set Alarm</button>
+    </form>
+    {% if auto_reload %}
+    <script>
+    setTimeout(function() {
+        window.location.reload();
+    }, 3000);
+    </script>
+    {% endif %}
+</body>
+
+</html>
